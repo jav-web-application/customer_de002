@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Danh sách khách hàng</title>
+</head>
+<body>
+<h2>Danh sách khách hàng</h2>
+
+<form th:action="@{/customers/search}" method="get">
+  <input type="text" name="keyword" placeholder="Tìm theo tên hoặc SĐT"/>
+  <button type="submit">Tìm kiếm</button>
+</form>
+
+<table border="1" th:if="${customers != null and !customers.isEmpty()}">
+  <thead>
+  <tr>
+    <th>STT</th>
+    <th>Họ tên</th>
+    <th>SĐT</th>
+    <th>Email</th>
+    <th>Loại KH</th>
+    <th>Điểm tích lũy</th>
+    <th>Thao tác</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="customer, iterStat : ${customers}">
+    <td th:text="${iterStat.index + 1}"></td>
+    <td th:text="${customer.fullName}"></td>
+    <td th:text="${customer.phone}"></td>
+    <td th:text="${customer.email}"></td>
+    <td th:text="${customer.customerType}"></td>
+    <td th:text="${customer.loyaltyPoints}"></td>
+    <td>
+      <a th:href="@{/customers/edit/{id}(id=${customer.id})}">Sửa</a> |
+      <a th:href="@{/customers/delete/{id}(id=${customer.id})}"
+         onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</a>
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+<p th:if="${customers == null or customers.isEmpty()}">
+  Chưa có khách hàng nào trong hệ thống.
+</p>
+
+<a th:href="@{/customers/create}">Thêm mới khách hàng</a>
+</body>
+</html>
